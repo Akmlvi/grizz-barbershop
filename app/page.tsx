@@ -1,69 +1,146 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Clock, MapPin, Phone, Star } from "lucide-react";
+import { barbers, reviews, services, siteConfig } from "@/lib/data";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      {/* HERO */}
+      <section className="relative overflow-hidden border-b border-border/60">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,oklch(0.25_0.03_80),transparent_60%)]" />
+        <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-36">
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
+            <p className="mb-4 text-sm uppercase tracking-[0.3em] text-primary">
+              Барбершоп · Алматы
+            </p>
+            <h1 className="font-heading max-w-3xl text-5xl leading-tight sm:text-7xl">
+              Стиль, который вы носите уверенно
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+              Точные стрижки, ухоженная борода и атмосфера, в которую хочется
+              возвращаться. Запишитесь онлайн за минуту.
+            </p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/booking"
+                className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-8 text-base font-medium text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                Записаться онлайн
+              </Link>
+              <Link
+                href="#services"
+                className="inline-flex h-12 items-center justify-center rounded-md border border-border px-8 text-base transition-colors hover:bg-secondary"
+              >
+                Смотреть услуги
+              </Link>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* УСЛУГИ */}
+      <section id="services" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6">
+        <h2 className="font-heading text-3xl sm:text-4xl">Популярные услуги</h2>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          {services.map((s) => (
+            <div
+              key={s.id}
+              className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-primary/50"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <h3 className="text-lg font-medium">{s.name}</h3>
+                <span className="font-heading text-xl text-primary">
+                  {s.price.toLocaleString("ru-RU")} ₸
+                </span>
+              </div>
+              <p className="mt-2 text-sm text-muted-foreground">{s.description}</p>
+              <p className="mt-4 flex items-center gap-1.5 text-sm text-muted-foreground">
+                <Clock className="size-4" /> {s.duration} мин
+              </p>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* МАСТЕРА */}
+      <section id="barbers" className="scroll-mt-16 border-y border-border/60 bg-card/40">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <h2 className="font-heading text-3xl sm:text-4xl">Наши мастера</h2>
+          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+            {barbers.map((b) => (
+              <div key={b.id} className="overflow-hidden rounded-xl border border-border bg-card">
+                <div className="flex aspect-[4/5] items-center justify-center bg-gradient-to-br from-secondary to-background">
+                  <span className="font-heading text-6xl text-primary/70">
+                    {b.name[0]}
+                  </span>
+                </div>
+                <div className="p-5">
+                  <h3 className="text-lg font-medium">{b.name}</h3>
+                  <p className="text-sm text-muted-foreground">{b.role}</p>
+                  <p className="mt-1 text-sm text-primary">{b.experience}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ИНТЕРЬЕР */}
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <h2 className="font-heading text-3xl sm:text-4xl">Атмосфера студии</h2>
+        <div className="mt-10 grid gap-4 sm:grid-cols-3">
+          {["Рабочая зона", "Лаунж", "Детали"].map((label) => (
+            <div
+              key={label}
+              className="flex aspect-[4/3] items-end rounded-xl border border-border bg-gradient-to-br from-secondary to-card p-4"
+            >
+              <span className="text-sm text-muted-foreground">
+                Фото: {label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ОТЗЫВЫ */}
+      <section id="reviews" className="scroll-mt-16 border-y border-border/60 bg-card/40">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <h2 className="font-heading text-3xl sm:text-4xl">Отзывы клиентов</h2>
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            {reviews.map((r) => (
+              <figure key={r.id} className="rounded-xl border border-border bg-card p-6">
+                <div className="flex gap-0.5 text-primary">
+                  {Array.from({ length: r.rating }).map((_, i) => (
+                    <Star key={i} className="size-4 fill-current" />
+                  ))}
+                </div>
+                <blockquote className="mt-4 text-sm leading-relaxed">
+                  {r.text}
+                </blockquote>
+                <figcaption className="mt-4 text-sm text-muted-foreground">
+                  {r.author}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* КОНТАКТЫ */}
+      <section id="contacts" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6">
+        <h2 className="font-heading text-3xl sm:text-4xl">Контакты</h2>
+        <ul className="mt-10 space-y-4 text-muted-foreground">
+          <li className="flex items-center gap-3">
+            <MapPin className="size-5 text-primary" /> {siteConfig.address}
+          </li>
+          <li className="flex items-center gap-3">
+            <Phone className="size-5 text-primary" /> {siteConfig.phone}
+          </li>
+          <li className="flex items-center gap-3">
+            <Clock className="size-5 text-primary" /> {siteConfig.hours}
+          </li>
+        </ul>
+      </section>
+    </>
   );
 }
