@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { Clock, MapPin, Phone, Star } from "lucide-react";
-import { barbers, reviews, services, siteConfig } from "@/lib/data";
+import { reviews, siteConfig } from "@/lib/data";
+import { getBarbers, getServices } from "@/lib/queries";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [services, barbers] = await Promise.all([getServices(), getBarbers()]);
   return (
     <>
       {/* HERO */}
