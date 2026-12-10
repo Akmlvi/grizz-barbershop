@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, Scissors, X } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 
 const links = [
   { href: "/#services", label: "Услуги" },
@@ -13,6 +14,22 @@ const links = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => {
+    const supabase = createClient();
+    // Display only: decides which link to show. Access checks happen on the server.
+    supabase.auth
+      .getSession()
+      .then(({ data }) => setSignedIn(Boolean(data.session)));
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSignedIn(Boolean(session));
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  const accountHref = signedIn ? "/account" : "/login";
+  const accountLabel = signedIn ? "Кабинет" : "Войти";
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
@@ -40,12 +57,20 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <Link
-          href="/booking"
-          className="hidden h-10 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 md:inline-flex"
-        >
-          Записаться
-        </Link>
+        <div className="hidden items-center gap-4 md:flex">
+          <Link
+            href={accountHref}
+            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {accountLabel}
+          </Link>
+          <Link
+            href="/booking"
+            className="inline-flex h-10 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            Записаться
+          </Link>
+        </div>
 
         <button
           type="button"
@@ -71,6 +96,13 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
+            <Link
+              href={accountHref}
+              onClick={() => setOpen(false)}
+              className="py-3 text-base text-muted-foreground hover:text-foreground"
+            >
+              {accountLabel}
+            </Link>
             <Link
               href="/booking"
               onClick={() => setOpen(false)}
