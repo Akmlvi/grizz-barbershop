@@ -15,21 +15,43 @@ const links = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     const supabase = createClient();
-    // Display only: decides which link to show. Access checks happen on the server.
+    let cancelled = false;
+
+    async function load(userId: string | null) {
+      if (!userId) {
+        setSignedIn(false);
+        setIsAdmin(false);
+        return;
+      }
+      setSignedIn(true);
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", userId)
+        .maybeSingle();
+      if (!cancelled) setIsAdmin(profile?.role === "admin");
+    }
+
+    // Display only: decides which links to show. Access checks happen on the server.
     supabase.auth
       .getSession()
-      .then(({ data }) => setSignedIn(Boolean(data.session)));
+      .then(({ data }) => load(data.session?.user.id ?? null));
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSignedIn(Boolean(session));
+      const id = session?.user.id ?? null;
+      setTimeout(() => load(id), 0);
     });
-    return () => data.subscription.unsubscribe();
+    return () => {
+      cancelled = true;
+      data.subscription.unsubscribe();
+    };
   }, []);
 
-  const accountHref = signedIn ? "/account" : "/login";
-  const accountLabel = signedIn ? "Кабинет" : "Войти";
+  const accountHref = isAdmin ? "/admin" : signedIn ? "/account" : "/login";
+  const accountLabel = isAdmin ? "Админ-панель" : signedIn ? "Кабинет" : "Войти";
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">

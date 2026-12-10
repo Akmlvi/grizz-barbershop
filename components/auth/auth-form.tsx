@@ -59,7 +59,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
     const supabase = createClient();
 
     if (!isRegister) {
-      const { error: err } = await supabase.auth.signInWithPassword({
+      const { data: signIn, error: err } = await supabase.auth.signInWithPassword({
         email: cleanEmail,
         password,
       });
@@ -68,7 +68,16 @@ export function AuthForm({ mode }: { mode: Mode }) {
         setError(ERRORS[err.code ?? ""] ?? GENERIC_ERROR);
         return;
       }
-      router.push("/account");
+      let target = "/account";
+      if (signIn?.user) {
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("role")
+          .eq("id", signIn.user.id)
+          .maybeSingle();
+        if (profile?.role === "admin") target = "/admin";
+      }
+      router.push(target);
       router.refresh();
       return;
     }
