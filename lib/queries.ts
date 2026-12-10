@@ -59,3 +59,36 @@ export async function getBarbers(): Promise<Barber[]> {
     experience: row.experience ?? "",
   }));
 }
+
+export interface BarberSchedule {
+  barberId: number;
+  weekday: number;
+  startTime: string;
+  endTime: string;
+}
+
+interface ScheduleRow {
+  barber_id: number;
+  weekday: number;
+  start_time: string;
+  end_time: string;
+}
+
+export async function getSchedules(): Promise<BarberSchedule[]> {
+  "use cache";
+  cacheLife("minutes");
+
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("barber_schedules")
+    .select("barber_id, weekday, start_time, end_time");
+
+  if (error) throw new Error(`Failed to load schedules: ${error.message}`);
+
+  return (data as ScheduleRow[]).map((row) => ({
+    barberId: row.barber_id,
+    weekday: row.weekday,
+    startTime: row.start_time,
+    endTime: row.end_time,
+  }));
+}
