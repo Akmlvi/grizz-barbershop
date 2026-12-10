@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BearMark } from "@/components/layout/logo";
 import { Clock, MapPin, Phone, Star } from "lucide-react";
 import { reviews, siteConfig } from "@/lib/data";
 import { getBarbers, getServices } from "@/lib/queries";
@@ -10,6 +11,7 @@ export default async function HomePage() {
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-border/60">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,oklch(0.25_0.03_80),transparent_60%)]" />
+        <BearMark className="pointer-events-none absolute -right-10 top-1/2 -z-10 hidden size-[28rem] -translate-y-1/2 text-primary/10 md:block" />
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-36">
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
             <p className="mb-4 text-sm uppercase tracking-[0.3em] text-primary">
@@ -105,7 +107,8 @@ export default async function HomePage() {
       </section>
 
       {/* ОТЗЫВЫ */}
-      <section id="reviews" className="scroll-mt-16 border-y border-border/60 bg-card/40">
+      {reviews.length > 0 && (
+<section id="reviews" className="scroll-mt-16 border-y border-border/60 bg-card/40">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <h2 className="font-heading text-3xl sm:text-4xl">Отзывы клиентов</h2>
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -127,6 +130,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+)}
 
       {/* КОНТАКТЫ */}
       <section id="contacts" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6">
@@ -135,9 +139,11 @@ export default async function HomePage() {
           <li className="flex items-center gap-3">
             <MapPin className="size-5 text-primary" /> {siteConfig.address}
           </li>
-          <li className="flex items-center gap-3">
-            <Phone className="size-5 text-primary" /> {siteConfig.phone}
+          {siteConfig.phone && (
+<li className="flex items-center gap-3">
+            <Phone className="size-5 text-primary" />{" "}<a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="hover:text-foreground">{siteConfig.phone}</a>
           </li>
+)}
           <li className="flex items-center gap-3">
             <Clock className="size-5 text-primary" /> {siteConfig.hours}
           </li>

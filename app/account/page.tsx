@@ -6,7 +6,7 @@ import { io } from "next/cache";
 import { CancelButton, LogoutButton } from "@/components/account/account-actions";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Личный кабинет — DishkoStudio" };
+export const metadata: Metadata = { title: "Личный кабинет — GRIZZ" };
 
 interface AppointmentRow {
   id: string;

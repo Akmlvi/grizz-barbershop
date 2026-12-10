@@ -3,7 +3,7 @@ import { BookingForm } from "@/components/booking/booking-form";
 import { getBarbers, getSchedules, getServices } from "@/lib/queries";
 
 export const metadata: Metadata = {
-  title: "Онлайн-запись — DishkoStudio",
+  title: "Онлайн-запись — GRIZZ",
 };
 
 export default async function BookingPage() {

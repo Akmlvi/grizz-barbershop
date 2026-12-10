@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { requireAdmin } from "@/lib/auth/admin";
 
 export const metadata: Metadata = {
-  title: "Админ-панель — DishkoStudio",
+  title: "Админ-панель — GRIZZ",
   robots: { index: false },
 };
 

@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { Logo } from "@/components/layout/logo";
 import { useEffect, useState } from "react";
-import { Menu, Scissors, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 const links = [
   { href: "/#services", label: "Услуги" },
   { href: "/#barbers", label: "Мастера" },
-  { href: "/#reviews", label: "Отзывы" },
   { href: "/#contacts", label: "Контакты" },
 ];
 
@@ -39,10 +39,7 @@ export function SiteHeader() {
           className="flex items-center gap-2"
           onClick={() => setOpen(false)}
         >
-          <Scissors className="size-5 text-primary" />
-          <span className="font-heading text-xl tracking-wide">
-            Dishko<span className="text-primary">Studio</span>
-          </span>
+          <Logo />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">

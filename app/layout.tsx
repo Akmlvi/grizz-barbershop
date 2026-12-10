@@ -15,9 +15,9 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "DishkoStudio — барбершоп в Алматы",
+  title: "GRIZZ — барбершоп в Алматы",
   description:
-    "DishkoStudio: мужские стрижки, оформление бороды и королевское бритьё. Онлайн-запись.",
+    "GRIZZ: мужские стрижки, оформление бороды и королевское бритьё. Онлайн-запись.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

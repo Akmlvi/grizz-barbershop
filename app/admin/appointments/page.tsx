@@ -5,7 +5,7 @@ import { StatusSelect } from "@/components/admin/status-select";
 import { requireAdmin } from "@/lib/auth/admin";
 
 export const metadata: Metadata = {
-  title: "Записи — DishkoStudio",
+  title: "Записи — GRIZZ",
   robots: { index: false },
 };
 

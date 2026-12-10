@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AuthForm } from "@/components/auth/auth-form";
 
-export const metadata: Metadata = { title: "Регистрация — DishkoStudio" };
+export const metadata: Metadata = { title: "Регистрация — GRIZZ" };
 
 export default function RegisterPage() {
   return (

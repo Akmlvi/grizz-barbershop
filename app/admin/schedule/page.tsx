@@ -9,7 +9,7 @@ import {
 import { requireAdmin } from "@/lib/auth/admin";
 
 export const metadata: Metadata = {
-  title: "Расписание — DishkoStudio",
+  title: "Расписание — GRIZZ",
   robots: { index: false },
 };
 
