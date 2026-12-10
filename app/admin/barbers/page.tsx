@@ -18,7 +18,7 @@ async function BarbersAdmin() {
 
   const { data, error } = await supabase
     .from("barbers")
-    .select("id, name, role_title, experience, is_active")
+    .select("id, name, role_title, experience, photo_url, is_active")
     .order("id");
 
   if (error) {

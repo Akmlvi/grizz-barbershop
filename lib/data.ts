@@ -18,6 +18,7 @@ export interface Barber {
   name: string;
   role: string;
   experience: string;
+  photoUrl: string | null;
 }
 
 export interface Review {
@@ -25,6 +26,11 @@ export interface Review {
   author: string;
   text: string;
   rating: number; // от 1 до 5
+}
+
+export interface InteriorPhoto {
+  src: string; // путь внутри папки public, например "/interior/1.jpg"
+  alt: string; // краткое описание для незрячих пользователей
 }
 
 export const siteConfig: SiteConfig = {
@@ -37,3 +43,12 @@ export const siteConfig: SiteConfig = {
 // Пока пусто: раздел «Отзывы» на главной скрыт.
 // Добавляйте только реальные отзывы с согласия клиентов.
 export const reviews: Review[] = [];
+
+// Пока пусто: раздел «Атмосфера студии» скрыт.
+// Положите фото в папку public/interior и добавьте строки, например:
+//   { src: "/interior/1.jpg", alt: "Рабочие места барбершопа GRIZZ" },
+export const interiorPhotos: InteriorPhoto[] = [
+  { src: "/interior/1.jpg", alt: "Рабочие места барбершопа GRIZZ" },
+  { src: "/interior/2.jpg", alt: "Зона ожидания" },
+  { src: "/interior/3.jpg", alt: "Детали интерьера" },
+];

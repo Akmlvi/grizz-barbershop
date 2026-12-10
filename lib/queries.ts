@@ -15,6 +15,7 @@ interface BarberRow {
   name: string;
   role_title: string | null;
   experience: string | null;
+  photo_url: string | null;
 }
 
 export async function getServices(): Promise<Service[]> {
@@ -46,7 +47,7 @@ export async function getBarbers(): Promise<Barber[]> {
   const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("barbers")
-    .select("id, name, role_title, experience")
+    .select("id, name, role_title, experience, photo_url")
     .eq("is_active", true)
     .order("id");
 
@@ -57,6 +58,7 @@ export async function getBarbers(): Promise<Barber[]> {
     name: row.name,
     role: row.role_title ?? "",
     experience: row.experience ?? "",
+    photoUrl: row.photo_url,
   }));
 }
 

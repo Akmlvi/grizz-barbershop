@@ -1,7 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { BearMark } from "@/components/layout/logo";
 import { Clock, MapPin, Phone, Star } from "lucide-react";
-import { reviews, siteConfig } from "@/lib/data";
+import { interiorPhotos, reviews, siteConfig } from "@/lib/data";
 import { getBarbers, getServices } from "@/lib/queries";
 
 export default async function HomePage() {
@@ -73,10 +74,20 @@ export default async function HomePage() {
           <div className="mt-10 grid gap-6 sm:grid-cols-3">
             {barbers.map((b) => (
               <div key={b.id} className="overflow-hidden rounded-xl border border-border bg-card">
-                <div className="flex aspect-[4/5] items-center justify-center bg-gradient-to-br from-secondary to-background">
-                  <span className="font-heading text-6xl text-primary/70">
-                    {b.name[0]}
-                  </span>
+                <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-gradient-to-br from-secondary to-background">
+                  {b.photoUrl ? (
+                    <Image
+                      src={b.photoUrl}
+                      alt={b.name}
+                      fill
+                      sizes="(min-width: 640px) 33vw, 100vw"
+                      className="object-cover object-top"
+                    />
+                  ) : (
+                    <span className="font-heading text-6xl text-primary/70">
+                      {b.name[0]}
+                    </span>
+                  )}
                 </div>
                 <div className="p-5">
                   <h3 className="text-lg font-medium">{b.name}</h3>
@@ -90,21 +101,27 @@ export default async function HomePage() {
       </section>
 
       {/* ИНТЕРЬЕР */}
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+      {interiorPhotos.length > 0 && (
+<section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <h2 className="font-heading text-3xl sm:text-4xl">Атмосфера студии</h2>
         <div className="mt-10 grid gap-4 sm:grid-cols-3">
-          {["Рабочая зона", "Лаунж", "Детали"].map((label) => (
+          {interiorPhotos.map((photo) => (
             <div
-              key={label}
-              className="flex aspect-[4/3] items-end rounded-xl border border-border bg-gradient-to-br from-secondary to-card p-4"
+              key={photo.src}
+              className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border"
             >
-              <span className="text-sm text-muted-foreground">
-                Фото: {label}
-              </span>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(min-width: 640px) 33vw, 100vw"
+                className="object-cover"
+              />
             </div>
           ))}
         </div>
       </section>
+)}
 
       {/* ОТЗЫВЫ */}
       {reviews.length > 0 && (
