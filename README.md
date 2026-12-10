@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DishkoStudio: система онлайн-записи для барбершопа
 
-## Getting Started
+Веб-приложение для барбершопа: клиенты записываются онлайн, администратор управляет записями, услугами, мастерами и расписанием. Проект учебный и демонстрационный, цены, мастера, отзывы и контакты в нём тестовые.
 
-First, run the development server:
+## Возможности
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+**Для клиентов**
+- Главная страница: услуги, мастера, отзывы, контакты.
+- Онлайн-запись: услуга, мастер, дата, свободное время, имя и телефон. Запись доступна и без регистрации.
+- Регистрация и вход, личный кабинет с предстоящими записями и историей, отмена записи не позднее чем за 2 часа до визита.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Для администратора**
+- Обзор: записи сегодня, предстоящие, выручка за месяц и всего.
+- Управление записями и их статусами.
+- Услуги и мастера: добавление, редактирование, скрытие, удаление.
+- Недельное расписание мастеров, список клиентов с поиском.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Технологии
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js 16 (App Router, Cache Components), React, TypeScript, Tailwind CSS 4, shadcn/ui, Lucide, Supabase (PostgreSQL, Auth), Vercel.
 
-## Learn More
+## Как устроена запись
 
-To learn more about Next.js, take a look at the following resources:
+Главная часть проекта: защита от двойного бронирования.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Свободное время считает чистая функция `lib/booking/slots.ts` (рабочие часы, длительность услуги, занятые интервалы, часовой пояс Asia/Almaty). Она покрыта тестами: `npm run test:slots`.
+- Окончательное решение принимает база данных. Ограничение `appointments_no_overlap` (исключающее ограничение PostgreSQL по диапазону времени) физически не даёт сохранить две активные записи одного мастера с пересекающимся временем, даже при одновременных запросах.
+- Запись создаётся функцией `create_appointment`: она сама проверяет услугу, мастера, график, сетку 30 минут, формат имени и телефона и берёт цену и конец записи из базы. Подменить их из браузера нельзя.
+- Время хранится в UTC, показывается и считается в Asia/Almaty.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Безопасность
 
-## Deploy on Vercel
+- Row Level Security включена на всех таблицах. Менять услуги, мастеров, расписание и чужие записи может только администратор (роль в таблице `profiles`).
+- Обычный пользователь может изменить в профиле только имя и телефон, роль недоступна. Роль `admin` выдаётся вручную SQL-запросом.
+- Админ-страницы проверяют роль на сервере (`lib/auth/admin.ts`), а не только прячут ссылки.
+- Секретные ключи в проекте не используются: только публичный (publishable) ключ Supabase. Файл `.env.local` не попадает в репозиторий.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Запуск локально
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Установите Node.js и выполните `npm install`.
+2. Создайте проект в Supabase и по порядку выполните в SQL Editor файлы из папки `supabase/`: `01-schema.sql`, `02-booking-functions.sql`, `03-auth-cancel.sql`, `04-hardening.sql`.
+3. Скопируйте `.env.example` в `.env.local` и заполните значения (Project URL и publishable key из панели Supabase).
+4. Запустите `npm run dev` и откройте http://localhost:3000.
+5. Чтобы стать администратором, зарегистрируйтесь и выполните в SQL Editor: `update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'ваш@email');`
+
+## Команды
+
+| Команда | Что делает |
+|---|---|
+| `npm run dev` | Запуск для разработки |
+| `npm run build` | Боевая сборка |
+| `npm run lint` | Проверка кода |
+| `npm run test:slots` | Тесты расчёта свободного времени |
+
+## Известные ограничения
+
+- Запись без регистрации не защищена капчей: число активных записей на один номер ограничено тремя, но этого мало против целенаправленного спама. Для реального использования стоит добавить капчу или ограничение частоты запросов.
+- Услуги, мастера и расписание кэшируются на публичных страницах примерно на минуту.
+- Расписание недельное: отпусков и разовых выходных на дату нет.
+- Отзывы на главной статичны, фотографии мастеров и интерьера пока заглушки.
+- Списки клиентов и статистика строятся по последним 1000 записям.
+- Для писем подтверждения почты в бою нужен собственный SMTP: встроенная почта Supabase имеет жёсткий лимит.
